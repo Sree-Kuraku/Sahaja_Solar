@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
-const SITE_URL = 'https://sahajasolar.vercel.app';
+const SITE_URL = 'https://sahajasolar.com';
 const SITE_NAME = 'Sahaja Solar';
 const DEFAULT_IMAGE = `${SITE_URL}/brandLogo.png`;
 const DEFAULT_IMAGE_ALT = 'Sahaja Solar Official Brand Logo';
