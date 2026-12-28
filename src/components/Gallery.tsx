@@ -72,7 +72,6 @@ const predefinedImages = [
   {
     id: "static-8",
     image: vij,
-    caption: "Vij Solar Project",
     caption: "Vijayawada Rooftop Solar Project",
     capacity: "12 kW",
   },
@@ -84,111 +83,104 @@ const predefinedImages = [
   },
 ];
 
-export default function Gallery({ limit, showViewAllButton = false }: GalleryProps) {
-  export default function Gallery({
-    limit,
-    showViewAllButton = false,
-    isPageHeader = false,
-  }: GalleryProps) {
-    const HeadingTag = isPageHeader ? "h1" : "h2";
-    const CardHeadingTag = isPageHeader ? "h2" : "h3";
-    const [gallery, setGallery] = useState<GalleryImage[]>([]);
-    const [loading, setLoading] = useState(true);
+export default function Gallery({
+  limit,
+  showViewAllButton = false,
+  isPageHeader = false,
+}: GalleryProps) {
+  const HeadingTag = isPageHeader ? "h1" : "h2";
+  const CardHeadingTag = isPageHeader ? "h2" : "h3";
+  const [gallery, setGallery] = useState<GalleryImage[]>([]);
+  const [loading, setLoading] = useState(true);
 
-    useEffect(() => {
-      loadGallery();
-    }, []);
+  useEffect(() => {
+    loadGallery();
+  }, []);
 
-    const loadGallery = async () => {
-      try {
-        const response = await axios.get(
-          "http://localhost:8080/api/gallery"
-        );
+  const loadGallery = async () => {
+    try {
+      const response = await axios.get(
+        "http://localhost:8080/api/gallery"
+      );
 
-        setGallery(response.data);
-      } catch (error) {
-        console.error("Failed to load gallery", error);
-      } finally {
-        setLoading(false);
-      }
-    };
+      setGallery(response.data);
+    } catch (error) {
+      console.error("Failed to load gallery", error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
-    // Combine backend images (if any) and predefined portfolio images
-    const allProjects = [
-      ...gallery.map((image) => ({
-        id: `backend-${image.id}`,
-        image: `http://localhost:8080/${image.imagePath}`,
-        caption: image.caption,
-        capacity: `Project #${image.projectId}`,
-      })),
-      ...predefinedImages,
-    ];
+  // Combine backend images (if any) and predefined portfolio images
+  const allProjects = [
+    ...gallery.map((image) => ({
+      id: `backend-${image.id}`,
+      image: `http://localhost:8080/${image.imagePath}`,
+      caption: image.caption,
+      capacity: `Project #${image.projectId}`,
+    })),
+    ...predefinedImages,
+  ];
 
-    const displayedProjects = limit ? allProjects.slice(0, limit) : allProjects;
+  const displayedProjects = limit ? allProjects.slice(0, limit) : allProjects;
 
-    return (
-      <section id="gallery" className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  return (
+    <section id="gallery" className="py-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          {/* Heading */}
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-              Our Recent <span className="text-[#22c55e]">Projects</span>
-            </h2>
-            <HeadingTag className="text-4xl md:text-5xl font-bold text-white mb-4">
-              Completed <span className="text-[#22c55e]">Solar Projects</span>
-            </HeadingTag>
+        {/* Heading */}
+        <div className="text-center mb-16">
+          <HeadingTag className="text-4xl md:text-5xl font-bold text-white mb-4">
+            Completed <span className="text-[#22c55e]">Solar Projects</span>
+          </HeadingTag>
 
-            <p className="text-gray-300 text-lg max-w-2xl mx-auto">
-              Explore some of our recently completed solar installations across Andhra Pradesh.
-              Browse rooftop solar panel installation photos from our completed residential and commercial projects across Andhra Pradesh and Telangana.
-            </p>
+          <p className="text-gray-300 text-lg max-w-2xl mx-auto">
+            Browse rooftop solar panel installation photos from our completed residential and commercial projects across Andhra Pradesh and Telangana.
+          </p>
+        </div>
+
+        {/* Loading */}
+        {loading && gallery.length === 0 && predefinedImages.length === 0 && (
+          <div className="text-center text-white text-xl">
+            Loading Projects...
           </div>
+        )}
 
-          {/* Loading */}
-          {loading && gallery.length === 0 && predefinedImages.length === 0 && (
-            <div className="text-center text-white text-xl">
-              Loading Projects...
-            </div>
-          )}
+        {/* No Images */}
+        {!loading && displayedProjects.length === 0 && (
+          <div className="text-center text-gray-300 text-xl">
+            No Project Images Available
+          </div>
+        )}
 
-          {/* No Images */}
-          {!loading && displayedProjects.length === 0 && (
-            <div className="text-center text-gray-300 text-xl">
-              No Project Images Available
-            </div>
-          )}
-
-          {/* Projects Grid */}
-          <div
-            className={`grid grid-cols-1 sm:grid-cols-2 ${limit === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"
-              } gap-6 md:gap-8`}
-          >
-            {displayedProjects.map((image) => (
-              <div
-                key={image.id}
-                className="group bg-[#131926] border border-white/10 rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl hover:border-[#22c55e]/40 transition-all duration-300 hover:-translate-y-1.5 flex flex-col"
-              >
-                {/* Image */}
-                <div className="h-56 overflow-hidden relative">
-                  <img
-                    src={image.image}
-                    alt={image.caption}
-                    alt={`${image.caption} – ${image.capacity} rooftop solar panel installation by Sahaja Solar`}
-                    loading="lazy"
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                  <div className="absolute top-3 right-3 bg-black/70 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-[#22c55e] border border-[#22c55e]/30">
-                    {image.capacity}
-                  </div>
+        {/* Projects Grid */}
+        <div
+          className={`grid grid-cols-1 sm:grid-cols-2 ${
+            limit === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"
+          } gap-6 md:gap-8`}
+        >
+          {displayedProjects.map((image) => (
+            <div
+              key={image.id}
+              className="group bg-[#131926] border border-white/10 rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl hover:border-[#22c55e]/40 transition-all duration-300 hover:-translate-y-1.5 flex flex-col"
+            >
+              {/* Image */}
+              <div className="h-56 overflow-hidden relative">
+                <img
+                  src={image.image}
+                  alt={`${image.caption} – ${image.capacity} rooftop solar panel installation by Sahaja Solar`}
+                  loading="lazy"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div className="absolute top-3 right-3 bg-black/70 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-[#22c55e] border border-[#22c55e]/30">
+                  {image.capacity}
                 </div>
+              </div>
 
-                {/* Details */}
-                <div className="p-5 flex-1 flex flex-col justify-between">
-                  <h3 className="text-lg font-bold text-white mb-1 group-hover:text-[#22c55e] transition-colors">
-                    <CardHeadingTag className="text-lg font-bold text-white mb-1 group-hover:text-[#22c55e] transition-colors">
-                      {image.caption}
-                  </h3>
+              {/* Details */}
+              <div className="p-5 flex-1 flex flex-col justify-between">
+                <CardHeadingTag className="text-lg font-bold text-white mb-1 group-hover:text-[#22c55e] transition-colors">
+                  {image.caption}
                 </CardHeadingTag>
                 <p className="text-sm text-gray-400">
                   Capacity: <span className="text-gray-200 font-semibold">{image.capacity}</span>
@@ -212,6 +204,6 @@ export default function Gallery({ limit, showViewAllButton = false }: GalleryPro
         )}
 
       </div>
-    </section >
+    </section>
   );
-  }
+}
