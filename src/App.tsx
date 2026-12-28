@@ -4,6 +4,7 @@ import { useAuth } from './contexts/AuthContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
+import SEOHead from './components/SEOHead';
 
 // Route-Based Code Splitting (Lazy-loaded for ~70% smaller initial JS payload)
 const HomePage = lazy(() => import('./pages/HomePage'));
@@ -62,6 +63,7 @@ function MainLayout() {
   if (user) {
     return (
       <Suspense fallback={<PageLoader />}>
+        <SEOHead title="Admin Dashboard | Sahaja Solar" path="/admin" noindex />
         <AdminDashboard />
       </Suspense>
     );
@@ -69,6 +71,7 @@ function MainLayout() {
 
   return (
     <div className="min-h-screen bg-[#0b0d11] relative text-white selection:bg-[#22c55e] selection:text-black">
+      <SEOHead />
       <ScrollToTop />
 
       {/* Global Navbar */}

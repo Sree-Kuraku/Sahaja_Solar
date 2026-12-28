@@ -4,6 +4,5 @@ Allow: /
 Disallow: /admin
 Disallow: /api/
 
-# Sitemaps for Official Custom Domain
-Sitemap: https://www.sahajasolar.com/sitemap.xml
+# Canonical Sitemap
 Sitemap: https://sahajasolar.vercel.app/sitemap.xml
