@@ -21,7 +21,8 @@ export default function SolarBatteries() {
         <div className="mt-10 flex justify-center">
           <img
             src={solarBatteries}
-            alt="Solar Battery System"
+            alt="Solar battery energy storage system for reliable home and commercial backup power"
+            loading="lazy"
             className="w-full max-w-5xl max-h-[560px] object-contain rounded-3xl shadow-2xl"
           />
         </div>

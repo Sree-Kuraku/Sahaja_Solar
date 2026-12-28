@@ -21,7 +21,8 @@ export default function SolarWaterPumps() {
         <div className="mt-10 flex justify-center">
           <img
             src={solarWaterPump}
-            alt="Solar Water Pump"
+            alt="Agricultural solar water pump system for borewells, farms, and irrigation"
+            loading="lazy"
             className="w-full max-w-4xl h-auto max-h-[450px] object-contain rounded-3xl border border-cyan-400/20 shadow-2xl"
           />
         </div>

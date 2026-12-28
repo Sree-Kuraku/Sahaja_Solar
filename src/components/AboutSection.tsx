@@ -49,11 +49,11 @@ export default function AboutSection() {
             </h2>
 
             <p className="text-gray-300 text-base sm:text-lg leading-relaxed mb-4">
-              <strong>Sahaja Solar</strong> is a premier solar EPC (Engineering, Procurement, and Construction) company delivering state-of-the-art rooftop solar systems, commercial solar power plants, and agricultural solar pumping solutions across Andhra Pradesh and Telangana.
+              <strong>Sahaja Solar</strong> is a trusted solar company in Andhra Pradesh and Telangana, delivering turnkey rooftop solar panel installation, residential and commercial solar systems, and agricultural solar pumping solutions across Vijayawada, Pamarru, Krishna district, Guntur, Amaravathi, and Hyderabad.
             </p>
 
             <p className="text-gray-300 text-base sm:text-lg leading-relaxed mb-8">
-              We empower homeowners and businesses to take complete control of their energy costs. By pairing ultra-high efficiency monocrystalline solar panels with smart grid-tied inverters and direct central government subsidies, our customers save up to <strong>90% on monthly electricity bills</strong> while securing clean power independence for 30+ years.
+              We help homeowners and businesses lower electricity costs with high-efficiency monocrystalline solar panels, smart grid-tied inverters, and direct PM Surya Ghar solar scheme subsidies — delivering reliable solar energy solutions with up to <strong>90% electricity bill savings</strong>.
             </p>
 
             {/* Feature Cards Grid */}
@@ -72,7 +72,7 @@ export default function AboutSection() {
             </div>
 
             {/* Read More Link */}
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-4">
               <Link
                 to="/about"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#22c55e] hover:bg-[#1ea34d] text-white font-semibold text-sm transition-all shadow-lg shadow-green-500/20"
@@ -86,6 +86,12 @@ export default function AboutSection() {
               >
                 Our Solar Solutions
               </Link>
+              <Link
+                to="/subsidies"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-gray-200 font-medium text-sm border border-white/15 transition-all"
+              >
+                PM Surya Ghar Subsidy
+              </Link>
             </div>
           </div>
 
@@ -95,7 +101,8 @@ export default function AboutSection() {
               <div className="relative rounded-2xl overflow-hidden mb-6 group">
                 <img
                   src="https://images.pexels.com/photos/356036/pexels-photo-356036.jpeg?auto=compress&cs=tinysrgb&w=800"
-                  alt="Sahaja Solar Rooftop Installation"
+                  alt="Rooftop solar panel installation by Sahaja Solar in Andhra Pradesh and Telangana"
+                  loading="lazy"
                   className="w-full h-64 object-cover transform group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-5">
@@ -103,9 +110,9 @@ export default function AboutSection() {
                     <span className="text-[11px] font-mono text-[#22c55e] uppercase tracking-wider block">
                       Certified Installation
                     </span>
-                    <h4 className="text-base font-bold text-white">
-                      AP & Telangana Leading Solar Provider
-                    </h4>
+                    <p className="text-base font-bold text-white">
+                      AP & Telangana Solar Energy Solutions
+                    </p>
                   </div>
                 </div>
               </div>

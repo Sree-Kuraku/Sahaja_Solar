@@ -1,46 +1,53 @@
 import { TrendingDown, Leaf, Shield, IndianRupee } from 'lucide-react';
 
+interface WhySolarSectionProps {
+  isPageHeader?: boolean;
+}
+
 const benefits = [
   {
     icon: IndianRupee,
-    title: 'Save Money',
-    description: 'Reduce your electricity bills by up to 90% and protect against rising energy costs',
+    title: 'Solar Electricity Savings',
+    description: 'Cut monthly power bills by up to 90% with rooftop solar installation and protect your home or business against rising electricity tariffs.',
     stat: '90%',
     statLabel: 'Bill Reduction'
   },
   {
     icon: Leaf,
-    title: 'Go Green',
-    description: 'Reduce your carbon footprint and contribute to a cleaner, healthier environment',
+    title: 'Clean Renewable Energy',
+    description: 'Generate clean electricity right on your rooftop, lowering carbon emissions and supporting a sustainable future across Andhra Pradesh and Telangana.',
     stat: '4 Tons',
     statLabel: 'CO₂ Saved/Year'
   },
   {
     icon: Shield,
-    title: 'Energy Independence',
-    description: 'Generate your own power and reduce dependence on the grid with reliable solar energy',
+    title: 'Long-Term Energy Independence',
+    description: 'Produce dependable daytime power with low maintenance and Tier-1 solar modules designed for decades of reliable output.',
     stat: '25 Years',
     statLabel: 'System Life'
   },
   {
     icon: TrendingDown,
-    title: 'Increase Property Value',
-    description: 'Homes with solar systems sell for more and attract environmentally conscious buyers',
+    title: 'Higher Property Value',
+    description: 'Properties equipped with rooftop solar energy solutions attract energy-conscious buyers and deliver strong long-term returns.',
     stat: '15%',
     statLabel: 'Value Increase'
   }
 ];
 
-export default function WhySolarSection() {
+export default function WhySolarSection({ isPageHeader = false }: WhySolarSectionProps) {
+  const HeadingTag = isPageHeader ? 'h1' : 'h2';
+  const CardHeadingTag = isPageHeader ? 'h2' : 'h3';
+
   return (
     <section id="why-solar" className="py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Why Choose <span className="text-[#22c55e]">Solar Energy?</span>
-          </h2>
+          <HeadingTag className="text-4xl md:text-5xl font-bold text-white mb-4">
+            Benefits of <span className="text-[#22c55e]">Solar Energy</span>
+          </HeadingTag>
           <p className="text-gray-300 text-lg max-w-2xl mx-auto">
-            Discover the numerous benefits of switching to solar power for your home or business
+            See how rooftop solar delivers lasting electricity savings and reliable renewable energy solutions for homes and businesses.
           </p>
         </div>
 
@@ -59,9 +66,9 @@ export default function WhySolarSection() {
                   <div className="text-sm text-gray-400">{benefit.statLabel}</div>
                 </div>
               </div>
-              <h3 className="text-2xl font-bold text-white mb-3">
+              <CardHeadingTag className="text-2xl font-bold text-white mb-3">
                 {benefit.title}
-              </h3>
+              </CardHeadingTag>
               <p className="text-gray-300 leading-relaxed">
                 {benefit.description}
               </p>

@@ -354,8 +354,9 @@ export default function SolarScrollytelling({
               </h1>
 
               <p className="mt-4 max-w-[440px] text-[14px] leading-[1.6] text-gray-200 sm:text-base md:text-lg drop-shadow">
-                Transform your energy consumption with sustainable solar solutions.
-                Save money while contributing to a cleaner, greener planet.
+                Sahaja Solar delivers rooftop solar panel installation in Andhra
+                Pradesh &amp; Telangana — residential and commercial solar energy
+                solutions built for long-term savings.
               </p>
             </div>
 

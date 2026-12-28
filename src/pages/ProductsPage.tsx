@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import SolarModules from '../components/SolarModules';
 import SolarInverters from '../components/SolarInverters';
 import SolarBatteries from '../components/SolarBatteries';
@@ -92,6 +92,33 @@ export default function ProductsPage() {
               </button>
             );
           })}
+        </div>
+      </div>
+
+      {/* Page Header (Single H1 for Products SEO) */}
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-2 text-center">
+        <span className="text-xs font-mono text-[#22c55e] uppercase tracking-widest block mb-2">
+          SOLAR PANELS, INVERTERS &amp; STORAGE
+        </span>
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white">
+          Solar <span className="text-[#22c55e]">Products</span> &amp; Equipment
+        </h1>
+        <p className="mt-4 text-gray-300 text-base sm:text-lg max-w-3xl mx-auto leading-relaxed">
+          Explore Tier-1 solar panels, solar inverters, solar batteries, street lights, water heaters, and agricultural pumps. Total solar system price depends on kW capacity, module technology, mounting structure, on-grid vs hybrid setup, and applicable PM Surya Ghar subsidy.
+        </p>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <Link
+            to="/subsidies"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#22c55e] hover:bg-[#1ea34d] text-black font-semibold text-sm transition-colors"
+          >
+            Estimate Solar System Cost &amp; Subsidy
+          </Link>
+          <Link
+            to="/services"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-medium text-sm border border-white/15 transition-colors"
+          >
+            Installation Services
+          </Link>
         </div>
       </div>
 

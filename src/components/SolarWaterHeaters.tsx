@@ -21,7 +21,8 @@ export default function SolarWaterHeaters() {
         <div className="mt-10 flex justify-center">
           <img
             src={solarWaterHeater}
-            alt="Solar Water Heater System"
+            alt="Rooftop solar water heater system for homes, apartments, hotels, and hospitals"
+            loading="lazy"
             className="w-full max-w-5xl max-h-[560px] object-contain rounded-3xl shadow-2xl"
           />
         </div>

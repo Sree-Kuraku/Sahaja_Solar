@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import LeadForm from '../components/LeadForm';
 import { Phone, Mail, MapPin, Building } from 'lucide-react';
 
@@ -14,8 +15,28 @@ export default function ContactPage() {
             Contact <span className="text-[#22c55e]">Sahaja Solar</span>
           </h1>
           <p className="mt-4 text-gray-300 text-base sm:text-lg">
-            Ready to switch to clean solar energy and save up to 90% on electricity? Our certified solar engineers are here to help.
+            Reach out for residential and commercial solar installation enquiries, free solar consultation, and subsidy guidance in Vijayawada, Pamarru (Krishna district), Guntur, Amaravathi, and Hyderabad.
           </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <Link
+              to="/subsidies"
+              className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs sm:text-sm font-medium border border-white/15 transition-colors"
+            >
+              PM Surya Ghar Subsidy Guide
+            </Link>
+            <Link
+              to="/products"
+              className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-200 text-xs sm:text-sm font-medium border border-white/10 transition-colors"
+            >
+              View Solar Products
+            </Link>
+            <Link
+              to="/gallery"
+              className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-200 text-xs sm:text-sm font-medium border border-white/10 transition-colors"
+            >
+              Completed Projects
+            </Link>
+          </div>
         </div>
 
         {/* Contact Info Cards Grid */}

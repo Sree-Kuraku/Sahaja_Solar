@@ -224,7 +224,7 @@ export default function SolarCalculator({ onQuoteClick }: SolarCalculatorProps) 
                         <Sun className="w-5 h-5" />
                       </div>
                       <div>
-                        <h4 className="text-sm font-bold">Residential</h4>
+                        <span className="block text-sm font-bold">Residential</span>
                         <p className="text-[11px] text-gray-400">Home / Rooftop (Subsidy Eligible)</p>
                       </div>
                     </div>
@@ -244,7 +244,7 @@ export default function SolarCalculator({ onQuoteClick }: SolarCalculatorProps) 
                         <TrendingUp className="w-5 h-5" />
                       </div>
                       <div>
-                        <h4 className="text-sm font-bold">Commercial</h4>
+                        <span className="block text-sm font-bold">Commercial</span>
                         <p className="text-[11px] text-gray-400">Business / Factory / Industry</p>
                       </div>
                     </div>

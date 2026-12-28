@@ -22,7 +22,8 @@ export default function SolarOffGrid() {
 <div className="mt-10 flex justify-center">
   <img
     src={solarSystems}
-    alt="Solar Off Grid and Hybrid System"
+    alt="Off-grid and hybrid solar power system with battery backup for homes and farms"
+    loading="lazy"
     className="w-full max-w-4xl max-h-[450px] object-contain rounded-3xl shadow-2xl"
   />
 </div>

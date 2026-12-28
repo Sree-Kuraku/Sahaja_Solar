@@ -2,7 +2,7 @@ import { Sun, Award, CheckCircle, Star } from 'lucide-react';
 
 const partners = [
   {
-    name: 'Waaree ',
+    name: 'Waaree',
     description: 'India\'s largest solar panel manufacturer with 12 GW production capacity. Known for high-efficiency modules and excellent durability.',
     tier: 'Tier-1',
     efficiency: '21.5%',
@@ -18,7 +18,7 @@ const partners = [
     icon: Award
   },
   {
-    name: 'Adhani',
+    name: 'Adani Solar',
     description: 'Leading Indian solar energy company known for technological innovation and high-performance solar modules.',
     tier: 'Tier-1',
     efficiency: '20.8%',
@@ -26,7 +26,7 @@ const partners = [
     icon: CheckCircle
   },
   {
-    name: 'rayzon',
+    name: 'Rayzon Solar',
     description: 'Trusted name in Indian solar industry, providing reliable and cost-effective solar solutions for all segments.',
     tier: 'Tier-1',
     efficiency: '20.5%',

@@ -15,54 +15,54 @@ interface RouteSEOConfig {
 }
 
 const DEFAULT_SEO: RouteSEOConfig = {
-  title: 'Sahaja Solar | Rooftop Solar Installation in AP & Telangana',
+  title: 'Sahaja Solar | Solar Panel Installation in AP & Telangana',
   description:
-    'PM Surya Ghar approved rooftop solar installer in Vijayawada, Guntur & Hyderabad. Save up to 90% on bills with up to ₹78,000 subsidy and 30-year panel warranty.',
+    'Rooftop solar panel installation in Andhra Pradesh & Telangana. Residential & commercial solar systems with PM Surya Ghar subsidy up to ₹78,000.',
   canonicalPath: '/',
 };
 
 const ROUTE_SEO: Record<string, RouteSEOConfig> = {
   '/': DEFAULT_SEO,
   '/about': {
-    title: 'About Sahaja Solar | Solar EPC in AP & Telangana',
+    title: 'About Sahaja Solar | Solar Energy Solutions in AP & Telangana',
     description:
-      'Learn about Sahaja Solar, a trusted solar EPC company with 350+ rooftop installations across Vijayawada, Guntur, Amaravathi, and Hyderabad.',
+      'Sahaja Solar is a solar company in AP & Telangana offering rooftop solar, net metering & renewable energy services in Vijayawada, Guntur & Hyderabad.',
     canonicalPath: '/about',
   },
   '/services': {
-    title: 'Solar Installation Services | Residential & Commercial | Sahaja Solar',
+    title: 'Residential & Commercial Solar Installation | Sahaja Solar',
     description:
-      'Turnkey residential, commercial, industrial, off-grid, and agricultural solar installation services across Andhra Pradesh and Telangana.',
+      'Residential, commercial, on-grid, off-grid & hybrid rooftop solar installation across Andhra Pradesh & Telangana with complete net metering support.',
     canonicalPath: '/services',
   },
   '/subsidies': {
-    title: 'PM Surya Ghar Subsidy (Up to ₹78,000) | Sahaja Solar',
+    title: 'PM Surya Ghar Scheme & Rooftop Solar Subsidy | Sahaja Solar',
     description:
-      'Check eligibility for PM Surya Ghar Muft Bijli Yojana subsidies up to ₹78,000, calculate your savings, and get end-to-end subsidy assistance.',
+      'PM Surya Ghar solar scheme subsidies up to ₹78,000: check eligibility, application steps, and estimate solar panel installation cost online.',
     canonicalPath: '/subsidies',
   },
   '/products': {
-    title: 'Solar Panels, Inverters, Batteries & Pumps | Sahaja Solar',
+    title: 'Solar Panels, Inverters, Batteries & Pricing | Sahaja Solar',
     description:
-      'Explore Tier-1 N-Type TOPCon solar modules, grid-tie & hybrid inverters, batteries, water heaters, street lights, and solar water pumps.',
+      'Compare Tier-1 solar panels, inverters, batteries, street lights, water heaters & solar pumps. Request a clear solar system price quote today.',
     canonicalPath: '/products',
   },
   '/gallery': {
-    title: 'Completed Solar Projects Gallery | Sahaja Solar',
+    title: 'Solar Panel Installation Projects & Photos | Sahaja Solar',
     description:
-      'Browse real rooftop solar installations completed by Sahaja Solar across Vijayawada, Guntur, Amaravathi, Hyderabad, Gudivada, and Tanuku.',
+      'View completed rooftop solar installation projects and photos across Vijayawada, Pamarru, Guntur, Amaravathi, Gudivada, Nuzividu, Tanuku, and Hyderabad.',
     canonicalPath: '/gallery',
   },
   '/why-solar': {
-    title: 'Why Choose Solar & ROI Savings Calculator | Sahaja Solar',
+    title: 'Benefits of Solar Energy & Electricity Savings | Sahaja Solar',
     description:
-      'Discover how rooftop solar cuts electricity bills by up to 90%, pays back in 3–4 years, and delivers clean power for 25–30+ years.',
+      'Explore the benefits of solar energy, calculate monthly solar electricity savings, check payback period, and switch to clean renewable energy solutions.',
     canonicalPath: '/why-solar',
   },
   '/contact': {
-    title: 'Contact Sahaja Solar | Free Rooftop Solar Quote',
+    title: 'Contact Sahaja Solar | Solar Installation Consultation',
     description:
-      'Contact Sahaja Solar in Vijayawada and Pamarru for a free site survey and custom rooftop solar quote. Call +91 8019604025.',
+      'Contact Sahaja Solar for solar installation enquiries & free consultation in Vijayawada, Pamarru (Krishna district), Guntur & Hyderabad.',
     canonicalPath: '/contact',
   },
 };

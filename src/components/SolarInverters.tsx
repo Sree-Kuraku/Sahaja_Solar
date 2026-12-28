@@ -21,7 +21,8 @@ export default function SolarInverters() {
         <div className="mt-10 flex justify-center">
   <img
     src={solarInverter}
-    alt="Solar Inverter"
+    alt="On-grid and hybrid solar inverter system for residential and commercial rooftops"
+    loading="lazy"
     className="w-full max-w-4xl max-h-[450px] object-cover rounded-3xl shadow-2xl"
   />
 </div>

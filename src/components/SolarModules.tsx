@@ -23,7 +23,8 @@ export default function SolarModules() {
         <div className="mt-12">
           <img
             src={solarModule}
-            alt="Solar Modules"
+            alt="Tier-1 N-Type TOPCon and monocrystalline solar panels for rooftop installation"
+            loading="lazy"
             className="w-full max-h-[550px] object-cover rounded-3xl shadow-2xl border border-cyan-400/20"
           />
         </div>

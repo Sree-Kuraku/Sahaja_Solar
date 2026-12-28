@@ -1,46 +1,53 @@
 import { IndianRupee, Zap, TrendingDown, Award } from 'lucide-react';
 
+interface SubsidiesSectionProps {
+  isPageHeader?: boolean;
+}
+
 const subsidies = [
   {
     icon: IndianRupee,
     title: 'PM Surya Ghar Muft Bijli Yojana',
-    description: 'Get up to 60% subsidy on rooftop solar installations under this flagship scheme. Eligible households can receive financial assistance for systems up to 3kW.',
-    benefits: ['₹30,000 for 1kW', '₹60,000 for 2kW', '₹78,000 for 3kW'],
+    description: 'Central government rooftop solar subsidy for residential grid-connected homes. Direct benefit transfer (DBT) is credited after net metering and inspection.',
+    benefits: ['₹30,000 for 1kW', '₹60,000 for 2kW', '₹78,000 for 3kW & above'],
     color: 'bg-blue-500'
   },
   {
     icon: Zap,
-    title: 'State Solar Subsidy Programs',
-    description: 'Additional state-level incentives and subsidies available across various Indian states to promote solar energy adoption.',
-    benefits: ['Tax exemptions', 'Net metering benefits', 'Accelerated depreciation'],
+    title: 'Net Metering & Grid Benefits',
+    description: 'Export surplus rooftop solar electricity to your local DISCOM grid in Andhra Pradesh or Telangana and offset monthly consumption.',
+    benefits: ['Bidirectional net metering', 'Reduced monthly power bills', 'Grid-backed daytime generation'],
     color: 'bg-green-500'
   },
   {
     icon: TrendingDown,
-    title: 'MNRE Solar Rooftop Scheme',
-    description: 'Ministry of New and Renewable Energy provides central financial assistance for residential sectors to install rooftop solar systems.',
-    benefits: ['40% for up to 3kW', '20% for 3-10kW', 'Interest subsidies'],
+    title: 'Solar Panel Subsidy Guidance',
+    description: 'Our team assists homeowners with national portal registration, DISCOM feasibility review, and empanelled installation documentation for smooth subsidy processing.',
+    benefits: ['Official portal filing support', 'DISCOM approval coordination', 'Direct bank account credit'],
     color: 'bg-purple-500'
   },
   {
     icon: Award,
-    title: 'Commercial & Industrial Benefits',
-    description: 'Special incentives for commercial and industrial establishments including tax benefits and accelerated depreciation.',
-    benefits: ['80% depreciation', 'GST benefits', 'Carbon credits'],
+    title: 'Commercial & Industrial Tax Benefits',
+    description: 'While PM Surya Ghar applies to residential homes, commercial and industrial rooftop solar systems can benefit from applicable tax and depreciation provisions.',
+    benefits: ['Accelerated depreciation (as eligible)', 'Lower peak-tariff electricity costs', 'Long-term energy cost stability'],
     color: 'bg-orange-500'
   }
 ];
 
-export default function SubsidiesSection() {
+export default function SubsidiesSection({ isPageHeader = false }: SubsidiesSectionProps) {
+  const HeadingTag = isPageHeader ? 'h1' : 'h2';
+  const CardHeadingTag = isPageHeader ? 'h2' : 'h3';
+
   return (
     <section id="subsidies" className="py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Government <span className="text-[#22c55e]">Subsidies</span>
-          </h2>
+          <HeadingTag className="text-4xl md:text-5xl font-bold text-white mb-4">
+            PM Surya Ghar <span className="text-[#22c55e]">Solar Subsidy</span>
+          </HeadingTag>
           <p className="text-gray-300 text-lg max-w-2xl mx-auto">
-            Take advantage of various government schemes and subsidies to make solar energy more affordable
+            Explore rooftop solar subsidy support under the PM Surya Ghar scheme, eligibility criteria, and solar installation incentives.
           </p>
         </div>
 
@@ -55,9 +62,9 @@ export default function SubsidiesSection() {
                   <subsidy.icon className="w-8 h-8 text-white" />
                 </div>
                 <div className="flex-1">
-                  <h3 className="text-xl font-bold text-white mb-3">
+                  <CardHeadingTag className="text-xl font-bold text-white mb-3">
                     {subsidy.title}
-                  </h3>
+                  </CardHeadingTag>
                   <p className="text-gray-300 mb-4 leading-relaxed">
                     {subsidy.description}
                   </p>

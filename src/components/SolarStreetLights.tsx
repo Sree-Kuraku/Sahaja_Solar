@@ -22,7 +22,8 @@ export default function SolarStreetLights() {
        <div className="mt-12 flex justify-center">
   <img
     src={streetLight}
-    alt="Solar Street Light"
+    alt="LED solar street light with lithium battery for roads, campuses, and villages"
+    loading="lazy"
     className="w-full max-w-5xl h-[380px] object-contain rounded-3xl shadow-2xl"
   />
 </div>
