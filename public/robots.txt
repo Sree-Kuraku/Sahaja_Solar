@@ -5,4 +5,4 @@ Disallow: /admin
 Disallow: /api/
 
 # Canonical Sitemap
-Sitemap: https://sahajasolar.com/sitemap.xml
+Sitemap: https://www.sahajasolar.com/sitemap.xml
