@@ -1,0 +1,264 @@
+
+/* =====================================================
+   SAHAJA SOLAR - PREMIUM IMAGE POPUP
+   Total Animation: 3 Seconds
+   Opening: 0.8s | Visible: 1.4s | Closing: 0.8s
+===================================================== */
+
+/* POPUP CONTAINER */
+.festival-popup-root {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+  overflow: hidden;
+}
+
+/* BACKDROP */
+.festival-popup-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: rgba(5, 12, 9, 0.78);
+
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+}
+
+.festival-overlay-opening {
+  animation: overlayFadeIn 0.8s ease forwards;
+}
+
+.festival-overlay-visible {
+  opacity: 1;
+}
+
+.festival-overlay-closing {
+  animation: overlayFadeOut 0.8s ease forwards;
+}
+
+@keyframes overlayFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes overlayFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* POPUP CARD */
+.festival-popup-card {
+  position: relative;
+  z-index: 10;
+
+  width: min(76vw, 360px, calc(65dvh - 12px));
+  aspect-ratio: 1 / 1;
+
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+
+  padding: 5px;
+  overflow: hidden;
+
+  background: #101a13;
+
+  border: 1px solid rgba(74, 222, 128, 0.42);
+  border-radius: 20px;
+
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.48),
+    0 0 25px rgba(34, 197, 94, 0.10);
+}
+
+/* CARD ANIMATION */
+.festival-card-opening {
+  animation: cardEnter 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.festival-card-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.festival-card-closing {
+  animation: cardExit 0.8s ease-in both;
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.88) translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes cardExit {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+/* GREETING IMAGE */
+.festival-popup-image {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  border-radius: 15px;
+
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* CLOSE BUTTON */
+.festival-popup-close {
+  position: absolute;
+  z-index: 20;
+
+  top: 12px;
+  right: 12px;
+
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #ffffff;
+  background: rgba(10, 15, 11, 0.78);
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+
+  cursor: pointer;
+
+  backdrop-filter: blur(8px);
+
+  transition: all 200ms ease;
+}
+
+.festival-popup-close:hover {
+  color: #102014;
+  background: #86efac;
+  border-color: #86efac;
+
+  transform: rotate(90deg);
+}
+
+.festival-popup-close:focus-visible {
+  outline: 2px solid #86efac;
+  outline-offset: 3px;
+}
+
+/* TABLET */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .festival-popup-card {
+    width: min(48vw, 340px, calc(65dvh - 12px));
+  }
+}
+
+/* LAPTOP */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .festival-popup-card {
+    width: min(340px, calc(65dvh - 12px));
+  }
+}
+
+/* LARGE DESKTOP */
+@media (min-width: 1440px) {
+  .festival-popup-card {
+    width: min(370px, calc(65dvh - 12px));
+  }
+}
+
+/* MOBILE */
+@media (max-width: 599px) {
+  .festival-popup-root {
+    padding: 14px;
+  }
+
+  .festival-popup-card {
+    width: min(82vw, calc(65dvh - 12px));
+    padding: 4px;
+    border-radius: 16px;
+  }
+
+  .festival-popup-image {
+    border-radius: 12px;
+  }
+
+  .festival-popup-close {
+    top: 9px;
+    right: 9px;
+
+    width: 30px;
+    height: 30px;
+  }
+}
+
+/* LANDSCAPE MOBILE */
+@media (max-width: 900px) and (orientation: landscape) {
+  .festival-popup-card {
+    width: min(48dvh, 60vw);
+  }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+  .festival-overlay-opening,
+  .festival-overlay-closing,
+  .festival-card-opening,
+  .festival-card-closing {
+    animation-duration: 250ms !important;
+    animation-delay: 0ms !important;
+  }
+}
+/* FIREWORKS CANVAS */
+.festival-fireworks-canvas {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Keep backdrop behind the fireworks. */
+.festival-popup-overlay {
+  z-index: 1;
+}
+
+/* Keep popup card above the fireworks. */
+.festival-popup-card {
+  z-index: 10;
+}

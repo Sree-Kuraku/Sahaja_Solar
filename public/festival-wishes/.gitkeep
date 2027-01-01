@@ -1,0 +1,2 @@
+# Place festival greeting images (PNG, JPG, WebP) in this folder.
+# Reference each filename inside src/config/festivalWishes.ts.

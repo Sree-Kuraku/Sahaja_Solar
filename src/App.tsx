@@ -5,6 +5,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
 import SEOHead from './components/SEOHead';
+import FestivalWishesPopup from './components/FestivalWishesPopup';
 
 // Route-Based Code Splitting (Lazy-loaded for ~70% smaller initial JS payload)
 const HomePage = lazy(() => import('./pages/HomePage'));
@@ -100,6 +101,9 @@ function MainLayout() {
       {/* Global Footer & WhatsApp Button */}
       <Footer />
       <WhatsAppButton />
+
+      {/* Seasonal Festival Wishes Popup (once per session when active) */}
+      <FestivalWishesPopup />
 
       {/* Admin Login Modal */}
       {showAdminLogin && (
