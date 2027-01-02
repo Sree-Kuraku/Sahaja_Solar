@@ -1,11 +1,10 @@
-
 /* =====================================================
    SAHAJA SOLAR - PREMIUM IMAGE POPUP
    Total Animation: 3 Seconds
-   Opening: 0.8s | Visible: 1.4s | Closing: 0.8s
+   Opening: 500ms | Visible: 2000ms | Closing: 500ms
 ===================================================== */
 
-/* POPUP CONTAINER */
+/* POPUP CONTAINER (dead-center on viewport) */
 .festival-popup-root {
   position: fixed;
   inset: 0;
@@ -17,12 +16,14 @@
 
   padding: 20px;
   overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 /* BACKDROP */
 .festival-popup-overlay {
   position: absolute;
   inset: 0;
+  z-index: 1;
 
   background: rgba(5, 12, 9, 0.78);
 
@@ -31,7 +32,7 @@
 }
 
 .festival-overlay-opening {
-  animation: overlayFadeIn 0.8s ease forwards;
+  animation: overlayFadeIn 500ms ease forwards;
 }
 
 .festival-overlay-visible {
@@ -39,7 +40,7 @@
 }
 
 .festival-overlay-closing {
-  animation: overlayFadeOut 0.8s ease forwards;
+  animation: overlayFadeOut 500ms ease forwards;
 }
 
 @keyframes overlayFadeIn {
@@ -60,7 +61,7 @@
   }
 }
 
-/* POPUP CARD */
+/* POPUP CARD (compact square matching reference screenshot) */
 .festival-popup-card {
   position: relative;
   z-index: 10;
@@ -87,7 +88,7 @@
 
 /* CARD ANIMATION */
 .festival-card-opening {
-  animation: cardEnter 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: cardEnter 500ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .festival-card-visible {
@@ -96,7 +97,7 @@
 }
 
 .festival-card-closing {
-  animation: cardExit 0.8s ease-in both;
+  animation: cardExit 500ms ease-in both;
 }
 
 @keyframes cardEnter {
@@ -231,16 +232,6 @@
   }
 }
 
-/* ACCESSIBILITY */
-@media (prefers-reduced-motion: reduce) {
-  .festival-overlay-opening,
-  .festival-overlay-closing,
-  .festival-card-opening,
-  .festival-card-closing {
-    animation-duration: 250ms !important;
-    animation-delay: 0ms !important;
-  }
-}
 /* FIREWORKS CANVAS */
 .festival-fireworks-canvas {
   position: absolute;
@@ -253,12 +244,13 @@
   pointer-events: none;
 }
 
-/* Keep backdrop behind the fireworks. */
-.festival-popup-overlay {
-  z-index: 1;
-}
-
-/* Keep popup card above the fireworks. */
-.festival-popup-card {
-  z-index: 10;
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+  .festival-overlay-opening,
+  .festival-overlay-closing,
+  .festival-card-opening,
+  .festival-card-closing {
+    animation-duration: 250ms !important;
+    animation-delay: 0ms !important;
+  }
 }

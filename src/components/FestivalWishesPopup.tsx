@@ -68,7 +68,7 @@ function getCampaignStartDate(): string | null {
   return match[1];
 }
 
-// Popup is active for 7 calendar days, including campaign date.
+// Popup is active for 3 calendar days, including campaign date.
 function isPopupActive(): boolean {
   if (!POPUP_CONFIG.enabled || !POPUP_CONFIG.image) {
     return false;
@@ -87,8 +87,34 @@ function isPopupActive(): boolean {
   return today >= startDate && today < endExclusive;
 }
 
+const REDUCED_MOTION_DURATION_MS = 250;
+
+function readSessionShown(key: string): boolean {
+  try {
+    return window.sessionStorage.getItem(key) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function writeSessionShown(key: string): void {
+  try {
+    window.sessionStorage.setItem(key, '1');
+  } catch {
+    // Ignore storage errors when browser storage is restricted
+  }
+}
+
+function checkReducedMotion(): boolean {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return false;
+  }
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
 export default function FestivalWishesPopup() {
   const [phase, setPhase] = useState<PopupPhase>('idle');
+  const [reducedMotion] = useState<boolean>(() => checkReducedMotion());
 
   const timerRef = useRef<number | null>(null);
   const fireworksCanvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -113,7 +139,7 @@ export default function FestivalWishesPopup() {
 
   // Check campaign and preload image.
   useEffect(() => {
-    if (!isPopupActive() || sessionStorage.getItem(SESSION_KEY)) {
+    if (!isPopupActive() || readSessionShown(SESSION_KEY)) {
       setPhase('done');
       return;
     }
@@ -124,7 +150,7 @@ export default function FestivalWishesPopup() {
     image.onload = () => {
       if (cancelled) return;
 
-      sessionStorage.setItem(SESSION_KEY, '1');
+      writeSessionShown(SESSION_KEY);
       setPhase('opening');
     };
 
@@ -143,37 +169,42 @@ export default function FestivalWishesPopup() {
     };
   }, []);
 
-  // Opening: 800ms | Visible: 1400ms | Closing: 800ms.
-  // Total automatic popup duration: 3 seconds.
+  // Opening: 500ms | Visible: 2000ms | Closing: 500ms.
+  // Total automatic popup duration: 3000ms (reduced-motion: 250ms open/close).
   useEffect(() => {
     clearTimer();
+
+    const transitionDuration = reducedMotion
+      ? REDUCED_MOTION_DURATION_MS
+      : 500;
 
     if (phase === 'opening') {
       timerRef.current = window.setTimeout(() => {
         setPhase('visible');
-      }, 800);
+      }, transitionDuration);
     }
 
     if (phase === 'visible') {
       timerRef.current = window.setTimeout(() => {
         setPhase('closing');
-      }, 1400);
+      }, 2000);
     }
 
     if (phase === 'closing') {
       timerRef.current = window.setTimeout(() => {
         setPhase('done');
-      }, 800);
+      }, transitionDuration);
     }
 
     return clearTimer;
-  }, [phase, clearTimer]);
+  }, [phase, reducedMotion, clearTimer]);
 
-  // Fireworks animation.
+  // Fireworks animation (disabled when user prefers reduced motion).
   const isPopupPlaying =
-    phase === 'opening' ||
-    phase === 'visible' ||
-    phase === 'closing';
+    !reducedMotion &&
+    (phase === 'opening' ||
+      phase === 'visible' ||
+      phase === 'closing');
 
   useEffect(() => {
     if (!isPopupPlaying) return;
@@ -379,12 +410,14 @@ export default function FestivalWishesPopup() {
       aria-modal="true"
       aria-label="Sahaja Solar greeting"
     >
-      {/* Fireworks behind the popup card */}
-      <canvas
-        ref={fireworksCanvasRef}
-        className="festival-fireworks-canvas"
-        aria-hidden="true"
-      />
+      {/* Fireworks behind the popup card (omitted for reduced-motion users) */}
+      {!reducedMotion && (
+        <canvas
+          ref={fireworksCanvasRef}
+          className="festival-fireworks-canvas"
+          aria-hidden="true"
+        />
+      )}
 
       {/* Background overlay */}
       <div
@@ -406,6 +439,7 @@ export default function FestivalWishesPopup() {
         <img
           src={POPUP_CONFIG.image}
           alt={POPUP_CONFIG.alt}
+          decoding="async"
           className="festival-popup-image"
         />
       </div>
